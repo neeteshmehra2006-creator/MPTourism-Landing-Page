@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhya Pradesh Tourism</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial;
+    background-color: #f4f4f4;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+.heading {
+    text-align: center;
+    background: black;
+    color: brown;
+    padding: 20px;
+}
+
+.heading h1 {
+    font-size: 32px;
+}
+blockquote {
+    background: white;
+    padding: 15px;
+    margin: 20px 0;
+    border-left: 5px solid brown;
+}
+.list {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+.section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.city {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+.city:hover {
+    transform: scale(1.03);
+}
+.city img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+h3 {
+    color: brown;
+    margin-bottom: 10px;
+}
+.form-section {
+    background: white;
+    padding: 20px;
+    margin: 30px 0;
+    border-radius: 10px;
+}
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input, select, textarea {
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 12px;
+    background: brown;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background: black;
+}
+#result {
+    display: none;
+    margin-top: 20px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+}
+ 
+@media (max-width: 900px) {
+    .section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+
+    .heading h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .section {
+        grid-template-columns: 1fr;
+    }
+
+    blockquote {
+        font-size: 14px;
+    }
+
+    input, select, textarea {
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="heading">
+    <h1>Madhya Pradesh Tourism</h1>
+</div>
+
+<blockquote>
+    Explore the beauty, culture and heritage of Madhya Pradesh.
+</blockquote>
+
+<div class="list">
+    <h3>Famous Cities</h3>
+    <ul>
+        <li>Bhopal</li>
+        <li>Raisen</li>
+        <li>Narmadapuram</li>
+        <li>Pachmarhi</li>
+        <li>Ujjain</li>
+    </ul>
+</div>
+
+<div class="section">
+
+<div class="city">
+    <h3>Bhopal</h3>
+    <img src="https://s7ap1.scene7.com/is/image/incredibleindia/manua-bhan-ki-tekri-bhopal-madhya-pradesh-2-attr-hero">
+</div>
+
+<div class="city">
+    <h3>Raisen</h3>
+   <img src="https://hblimg.mmtcdn.com/content/hubble/img/states_img/mmt/activities/m_Madhya_Pradesh_Landscape_11_l_667_1000.jpg" alt="">  
+</div>
+
+<div class="city">
+    <h3>Narmadapuram</h3>
+    <img src="https://img-cdn.thepublive.com/fit-in/1280x960/filters:format(webp)/local-samosal/media/post_banners/LigGcg4S6D1LeYrOtqou.png">
+</div>
+
+<div class="city">
+    <h3>Pachmarhi</h3>
+     <img src="https://static2.tripoto.com/media/transfer/img/OgData/1509223409_panchmarhi.jpg" alt="">
+</div>
+
+<div class="city">
+    <h3>Ujjain</h3>
+    <img src="https://wallpapers.com/images/hd/ujjain-mahakal-temple-orange-light-oonq21naow10k4xp.jpg">
+</div>
+
+</div>
+
+<div class="form-section">
+<h2>Tourist Inquiry Form</h2>
+
+<form onsubmit="showData(event)">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="text" id="city" placeholder="City">
+
+<select id="place">
+<option>Bhopal</option>
+<option>Raisen</option>
+<option>Narmadapuram</option>
+<option>Pachmarhi</option>
+<option>Ujjain</option>
+</select>
+
+<textarea id="message" placeholder="Message"></textarea>
+
+<button type="submit">Submit</button>
+</form>
+
+<div id="result">
+<h3>Submitted Details</h3>
+<p id="rname"></p>
+<p id="remail"></p>
+<p id="rcity"></p>
+<p id="rplace"></p>
+<p id="rmessage"></p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+function showData(e){
+    e.preventDefault();
+
+    document.getElementById("result").style.display="block";
+
+    rname.innerText="Name: "+name.value;
+    remail.innerText="Email: "+email.value;
+    rcity.innerText="City: "+city.value;
+    rplace.innerText="Place: "+place.value;
+    rmessage.innerText="Message: "+message.value;
+}
+</script>
+
+</body>
+</html>
